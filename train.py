@@ -263,7 +263,7 @@ def train_alignment(
     context_len=16,
     epochs=20,
     batch_size=32,
-    lr=1e-5,
+    lr=1e-4,
     recon_weight=1.0,
     latent_weight=1.0,
 ):
@@ -408,8 +408,7 @@ def check_imagination(env, autoencoder, world_model):
             pred_grid = pred_logits.argmax(dim=1).squeeze().numpy()  # (5, 5)
 
         # Get real next obs
-        env_copy = MazeEnv()
-        env_copy.agent_pos = env.agent_pos
+        env_copy = env.clone()
         env_copy.step(action)
         real_grid = env_copy._get_obs().argmax(axis=0)
 
@@ -445,9 +444,9 @@ if __name__ == "__main__":
 
     cfg = dict(
         latent_dim=32,
-        ae_epochs=10,
-        wm_epochs=30,
-        align_epochs=20,
+        ae_epochs=15,
+        wm_epochs=40,
+        align_epochs=30,
         recon_weight=1.0,
         latent_weight=1.0,
         context_len=16,
