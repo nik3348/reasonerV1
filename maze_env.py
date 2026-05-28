@@ -52,7 +52,6 @@ class MazeEnv:
         self.reset()
 
     # ── Public interface ──────────────────────────────────────────────────────
-
     def reset(self) -> np.ndarray:
         """Generate a new maze and return the initial observation."""
         self._generate_maze()
@@ -83,7 +82,6 @@ class MazeEnv:
         print()
 
     # ── Internal ──────────────────────────────────────────────────────────────
-
     def _generate_maze(self) -> None:
         """DFS maze generation. Populates base_grid, start_pos, goal_pos."""
         H = W = self.size
